@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1f6f4a">
+<title>Siwaak Note App</title>
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- NOTES LIST -->
+  <section id="screen-list" class="screen active">
+    <header class="topbar">
+      <div class="brand"><span class="logo">S</span><h1>Siwaak Note</h1></div>
+      <button id="btn-settings" class="icon-btn" aria-label="Settings">⚙️</button>
+    </header>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search your notes" autocomplete="off">
+    </div>
+    <main id="notes" class="grid"></main>
+    <div id="empty" class="empty hidden">
+      <div class="empty-art">📝</div>
+      <h2 id="empty-title">Your notes will live here</h2>
+      <p id="empty-text">Everything stays on this phone. No account, no internet.</p>
+      <button id="btn-first" class="btn-primary">Write your first note</button>
+    </div>
+    <button id="fab" class="fab" aria-label="New note">+</button>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="screen-editor" class="screen" data-color="default">
+    <header class="topbar">
+      <button id="btn-back" class="icon-btn" aria-label="Back">←</button>
+      <span id="save-state" class="save-state"></span>
+      <div class="actions">
+        <button id="btn-pin" class="icon-btn" aria-label="Pin note">📌</button>
+        <button id="btn-color" class="icon-btn" aria-label="Note colour">🎨</button>
+        <button id="btn-delete" class="icon-btn" aria-label="Delete note">🗑️</button>
+      </div>
+    </header>
+    <div id="color-row" class="color-row hidden"></div>
+    <input id="title" class="title-input" type="text" placeholder="Title" maxlength="120" autocomplete="off">
+    <div id="meta" class="meta"></div>
+    <textarea id="body" class="body-input" placeholder="Start writing…"></textarea>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="screen-settings" class="screen">
+    <header class="topbar">
+      <button id="btn-settings-back" class="icon-btn" aria-label="Back">←</button>
+      <h1 class="plain">Settings</h1>
+      <span class="spacer"></span>
+    </header>
+    <div class="settings-body">
+      <div class="card-block">
+        <h3>Theme</h3>
+        <div class="seg" id="theme-seg">
+          <button data-theme="system">Auto</button>
+          <button data-theme="light">Light</button>
+          <button data-theme="dark">Dark</button>
+        </div>
+      </div>
+      <div class="card-block">
+        <h3>About Siwaak Note App</h3>
+        <p>A calm, private place for your notes. Write, pin, colour and search them anytime.</p>
+        <p class="muted">Version 1.0.0</p>
+      </div>
+      <div class="card-block">
+        <h3>Privacy</h3>
+        <p>Your notes are stored only on this device. The app has no internet access, no account and no cloud. Nothing is ever sent anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRM DIALOG -->
+  <div id="dialog" class="dialog hidden">
+    <div class="dialog-box">
+      <h3>Delete this note?</h3>
+      <p>This cannot be undone.</p>
+      <div class="dialog-actions">
+        <button id="dlg-cancel" class="btn-ghost">Keep note</button>
+        <button id="dlg-ok" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
