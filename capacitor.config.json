@@ -1,0 +1,8 @@
+{
+  "appId": "com.siwaak.noteapp",
+  "appName": "Siwaak Note App",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
