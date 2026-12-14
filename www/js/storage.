@@ -1,0 +1,42 @@
+/* Saves notes on the phone.
+   On Android it uses Capacitor Preferences (permanent device storage).
+   In a normal browser (for testing) it uses localStorage. */
+const Store = (function () {
+  const NOTES_KEY = 'siwaak_notes_v1';
+  const THEME_KEY = 'siwaak_theme_v1';
+
+  function plugin() {
+    const c = window.Capacitor;
+    return c && c.Plugins && c.Plugins.Preferences ? c.Plugins.Preferences : null;
+  }
+
+  async function read(key) {
+    const p = plugin();
+    if (p) {
+      try { return (await p.get({ key: key })).value; } catch (e) { /* fall through */ }
+    }
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  async function write(key, value) {
+    const p = plugin();
+    if (p) {
+      try { await p.set({ key: key, value: value }); return true; } catch (e) { /* fall through */ }
+    }
+    try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
+  return {
+    async loadNotes() {
+      const raw = await read(NOTES_KEY);
+      if (!raw) return [];
+      try {
+        const list = JSON.parse(raw);
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    },
+    saveNotes(notes) { return write(NOTES_KEY, JSON.stringify(notes)); },
+    async loadTheme() { return (await read(THEME_KEY)) || 'system'; },
+    saveTheme(t) { return write(THEME_KEY, t); }
+  };
+})();
